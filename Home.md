@@ -9,6 +9,7 @@ Welcome to the DICE Optimisation back end wiki!
 * [[Prerequisites|Prerequisites]]
 * [[Installation|Installation]]
 * [[Getting Started|Getting Started]]
+* [[Change Log|Change Log]]
 
 
 ## Introduction

@@ -6,9 +6,9 @@ Welcome to the DICE Optimisation back end wiki!
 ## Index
 
 * [Introduction](#introduction)
-* Prerequisites
-* Installation
-* Getting Started
+* [[Prerequisites|Prerequisites]]
+* [[Installation|Installation]]
+* [[Getting Started|Getting Started]]
 
 
 ## Introduction

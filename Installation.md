@@ -12,7 +12,6 @@ Most likely, you should consider using nohup, GNU Screen, or similar software, i
 to have the web service survive your session.
 
     spring.profiles.active = test
-    file-management.deletion-policy = delete
     solver.type = QNSolver
     server.port = 8081
     

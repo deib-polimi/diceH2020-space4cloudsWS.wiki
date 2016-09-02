@@ -52,3 +52,13 @@ to have the web service survive your session.
     s4c.parallel = true
     
     logging.file = log.txt
+
+You should bear in mind that the solver paths in the configuration file
+should be either command names available in the remote system PATH
+or absolute paths to the solver executables.
+Moreover, the connection with solvers and simulators is established
+via SSH, hence you should provide an address and port where the remote
+SSH daemon listens, the path to your local known_hosts file, the
+remote user name, and the path to an authorized private key file.
+In the end, the accuracy and significance properties can be used to
+tune the stopping criteria observed by the solvers.

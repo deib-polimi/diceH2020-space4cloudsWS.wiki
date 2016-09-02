@@ -1,0 +1,54 @@
+The first step is to download the D-SPACE4Cloud back end source code,
+either cloning the repository or fetching one of the
+[Releases](https://github.com/dice-project/DICE-Optimisation-Back-End/releases).
+In the latter case, extract the downloaded archive.
+Now move to the main project folder and run `mvn package`.
+Under `target/` you will find the relocatable jar file.
+Create a folder to host the web service, copy over the jar file, and add a property file,
+see the example below.
+As soon as your configuration is in place, you can launch the back end with 
+`java -jar <filename.jar>`.
+Most likely, you should consider using nohup, GNU Screen, or similar software, in order
+to have the web service survive your session.
+
+    spring.profiles.active = test
+    file-management.deletion-policy = delete
+    solver.type = QNSolver
+    server.port = 8081
+    
+    minlp.address = your.minlp.server.org
+    minlp.username = username
+    minlp.port = 22
+    minlp.remote-work-dir = /home/username/AMPL
+    minlp.ampl-directory = ampl
+    minlp.solver-path = knitroampl
+    minlp.known-hosts = ${HOME}/.ssh/known_hosts
+    minlp.private-key-file = ${HOME}/.ssh/id_rsa
+    minlp.force-clean = false
+    
+    SPN.address = your.greatspn.server.org
+    SPN.username = username
+    SPN.port = 22
+    SPN.solver-path = swn_ord_sim
+    SPN.remote-work-dir = /home/username/GreatSPN
+    SPN.accuracy = 10
+    SPN.known-hosts = ${HOME}/.ssh/known_hosts
+    SPN.private-key-file = ${HOME}/.ssh/id_rsa
+    SPN.force-clean = false
+    
+    QN.address = your.jmt.server.org
+    QN.username = username
+    QN.port = 22
+    QN.model = class-switch
+    QN.solver-path = /home/username/JavaModellingTools/JMT.jar
+    QN.remote-work-dir = /home/username/JMT
+    QN.accuracy = 10
+    QN.significance = 0.05
+    QN.known-hosts = ${HOME}/.ssh/known_hosts
+    QN.private-key-file = ${HOME}/.ssh/id_rsa
+    QN.force-clean = false
+    QN.max-duration = 7200
+    
+    s4c.parallel = true
+    
+    logging.file = log.txt

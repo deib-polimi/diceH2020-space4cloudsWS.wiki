@@ -1,15 +1,33 @@
+## Building
+
 The first step is to download the D-SPACE4Cloud back end source code,
 either cloning the repository or fetching one of the
 [Releases](https://github.com/dice-project/DICE-Optimisation-Back-End/releases).
 In the latter case, extract the downloaded archive.
 Now move to the main project folder and run `mvn package`.
 Under `target/` you will find the relocatable jar file.
-Create a folder to host the web service, copy over the jar file, and add a property file,
-see the example below.
-As soon as your configuration is in place, you can launch the back end with 
-`java -jar <filename.jar>`.
-Most likely, you should consider using nohup, GNU Screen, or similar software, in order
-to have the web service survive your session.
+
+
+## Installing the Third Party Solvers
+
+In order to perform its optimisation procedures, the D-SPACE4Cloud
+back end relies on the third party solvers listed under
+[Runtime Dependencies](https://github.com/dice-project/DICE-Optimisation-Back-End/wiki/Prerequisites#runtime-dependencies).
+Refer to the respective documentation for installation instructions.
+
+
+## Configuration
+
+Below you can find an example configuration file.
+You should bear in mind that the solver paths in the configuration file
+should be either command names available in the remote system `PATH`
+or absolute paths to the solver executables.
+Moreover, the connection with solvers and simulators is established
+via SSH, hence you should provide an address and port where the remote
+SSH daemon listens, the path to your local known_hosts file, the
+remote user name, and the path to an authorized private key file.
+In the end, the accuracy and significance properties can be used to
+tune the stopping criteria observed by the solvers.
 
     spring.profiles.active = test
     solver.type = QNSolver
@@ -52,12 +70,13 @@ to have the web service survive your session.
     
     logging.file = log.txt
 
-You should bear in mind that the solver paths in the configuration file
-should be either command names available in the remote system PATH
-or absolute paths to the solver executables.
-Moreover, the connection with solvers and simulators is established
-via SSH, hence you should provide an address and port where the remote
-SSH daemon listens, the path to your local known_hosts file, the
-remote user name, and the path to an authorized private key file.
-In the end, the accuracy and significance properties can be used to
-tune the stopping criteria observed by the solvers.
+
+## Running the Back End
+
+Create a folder to host the web service, copy over the relocatable
+jar file you [built](#building), and add a property file,
+as explained in [Configuration](#configuration).
+As soon as your configuration file is in place,
+you can launch the back end with `java -jar <filename.jar>`.
+Most likely, you should consider using nohup, GNU Screen, or similar
+software, in order to have the web service survive your session.

@@ -1,5 +1,3 @@
-# Prerequisites
-
 Build dependencies:
 * Java 8 JDK
 * Maven

@@ -1,11 +1,13 @@
-## Building
+This page provides installation instruction for the D-SPACE4Cloud back end.
 
-The first step is to download the D-SPACE4Cloud back end source code,
-either cloning the repository or fetching one of the
-[Releases](https://github.com/dice-project/DICE-Optimisation-Back-End/releases).
-In the latter case, extract the downloaded archive.
-Now move to the main project folder and run `mvn package`.
-Under `target/` you will find the relocatable jar file.
+
+## Downloading the Binary
+
+In order to download a D-SPACE4Cloud front end pre-built binary,
+look for the latest release in the
+[Releases](https://github.com/dice-project/DICE-Optimisation-Back-End/releases)
+page.
+There you will find a relocatable jar file ready for download.
 
 
 ## Installing the Third Party Solvers
@@ -74,7 +76,7 @@ tune the stopping criteria observed by the solvers.
 ## Running the Back End
 
 Create a folder to host the web service, copy over the relocatable
-jar file you [built](#building), and add a property file,
+jar file you downloaded, and add a property file,
 as explained in [Configuration](#configuration).
 As soon as your configuration file is in place,
 you can launch the back end with `java -jar <filename.jar>`.

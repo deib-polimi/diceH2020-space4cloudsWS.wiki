@@ -16,6 +16,8 @@ In order to perform its optimisation procedures, the D-SPACE4Cloud
 back end relies on the third party solvers listed under
 [Runtime Dependencies](https://github.com/dice-project/DICE-Optimisation-Back-End/wiki/Prerequisites#runtime-dependencies).
 Refer to the respective documentation for installation instructions.
+Also note that you can use either JMT or GreatSPN (or both),
+but you need to satisfy all the other runtime dependencies.
 
 
 ## Configuration
@@ -30,6 +32,10 @@ SSH daemon listens, the path to your local known_hosts file, the
 remote user name, and the path to an authorized private key file.
 In the end, the accuracy and significance properties can be used to
 tune the stopping criteria observed by the solvers.
+The `solver.type` property allows to choose the default simulator
+between JMT (`QNSolver`) and GreatSPN (`SPNSolver`).
+Depending on this choice, you might leave out the configuration
+of the unused simulator or even avoid installing it outright.
 
     spring.profiles.active = test
     solver.type = QNSolver

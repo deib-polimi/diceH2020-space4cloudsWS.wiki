@@ -15,3 +15,4 @@ according to the provided `pom.xml` file.
 
 JMT and GreatSPN can be used interchangeably: it is possible to choose
 either of the two via a configuration parameter.
+The other runtime dependencies are necessary.

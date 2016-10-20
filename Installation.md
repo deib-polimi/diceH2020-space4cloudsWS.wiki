@@ -23,15 +23,28 @@ but you need to satisfy all the other runtime dependencies.
 ## Configuration
 
 Below you can find an example configuration file.
-You should bear in mind that the solver paths in the configuration file
+You should provide your settings based on this example in a file
+named `application.properties`, saving it in the same directory
+where you run the back end.
+
+You should bear in mind that the solver paths
+(`{minlp,SPN,QN}.solver_path`) in the configuration file
 should be either command names available in the remote system `PATH`
 or absolute paths to the solver executables.
+The remote working directory (`{minlp,SPN,QN}.remote_work_dir`)
+must be a path where the remote use has full permissions.
 Moreover, the connection with solvers and simulators is established
-via SSH, hence you should provide an address and port where the remote
-SSH daemon listens, the path to your local known_hosts file, the
-remote user name, and the path to an authorized private key file.
-In the end, the accuracy and significance properties can be used to
+via SSH, hence you should provide an address (`{minlp,SPN,QN}.address`)
+and port (`{minlp,SPN,QN}.port`) where the remote
+SSH daemon listens, the path to your local
+known_hosts (`{minlp,SPN,QN}.known_hosts`) file, the
+remote user name (`{minlp,SPN,QN}.username`), and the path to an
+authorised private key file (`{minlp,SPN,QN}.private_key_file`).
+The `accuracy` and `significance` properties can be used to
 tune the stopping criteria observed by the solvers.
+JMT allows to set a timeout for simulations, hence you can
+enforce a maximum simulation time in seconds via the
+`QN.max-duration` property.
 The `solver.type` property allows to choose the default simulator
 between JMT (`QNSolver`) and GreatSPN (`SPNSolver`).
 Depending on this choice, you might leave out the configuration

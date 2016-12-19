@@ -3,7 +3,7 @@ This page provides installation instruction for the D-SPACE4Cloud back end.
 
 ## Downloading the Binary
 
-In order to download a D-SPACE4Cloud front end pre-built binary,
+In order to download a D-SPACE4Cloud back end pre-built binary,
 look for the latest release in the
 [Releases](https://github.com/dice-project/DICE-Optimisation-Back-End/releases)
 page.
